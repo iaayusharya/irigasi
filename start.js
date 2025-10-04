@@ -1,5 +1,6 @@
 const { spawn } = require('child_process');
 const path = require('path');
+const os = require('os');
 
 console.log('🌾 Starting Wheat Irrigation Manager...\n');
 
@@ -7,14 +8,17 @@ console.log('🌾 Starting Wheat Irrigation Manager...\n');
 console.log('Starting backend server...');
 const server = spawn('node', ['server.js'], {
   stdio: 'inherit',
-  cwd: __dirname
+  cwd: __dirname,
+  shell: true
 });
 
 // Start the frontend development server
 console.log('Starting frontend development server...');
+// Use shell: true for Windows compatibility
 const frontend = spawn('npm', ['run', 'dev-client'], {
   stdio: 'inherit',
-  cwd: __dirname
+  cwd: __dirname,
+  shell: true
 });
 
 // Handle process termination

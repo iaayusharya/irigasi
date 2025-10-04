@@ -38,6 +38,8 @@ app.use('/api/auth', require('./routes/auth'));
 app.use('/api/farms', require('./routes/farms'));
 app.use('/api/weather', require('./routes/weather'));
 app.use('/api/irrigation', require('./routes/irrigation'));
+app.use('/api/chatbot', require('./routes/chatbot'));
+app.use('/api/maps', require('./routes/maps'));
 
 // Weather API integration
 const WeatherService = require('./services/weatherService');
